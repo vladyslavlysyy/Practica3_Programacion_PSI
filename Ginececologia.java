@@ -101,6 +101,9 @@ public class Ginececologia{
         //No cal dir res tat?
     }
 
+    public void hola() {
+        System.out.println("Hola, sóc la classe Ginecologia!");
+    }
 
 
 }
