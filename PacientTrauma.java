@@ -7,5 +7,17 @@ public class PacientTrauma extends Pacientfixed {
 
         calcularGrauUrgencia();
     }
+
+    //getters
+    public String getZonaLessio() {
+        return ZonaLessio;
+    }
+
+    //infoPacient
+    @Override
+    public void MostrarInfo(){
+        super.MostrarInfo();
+        System.out.println("Zona de la lesió: " + ZonaLessio);
+    }
     
 }
