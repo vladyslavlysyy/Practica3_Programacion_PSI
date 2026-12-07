@@ -1,10 +1,9 @@
 public class PacientTrauma extends Pacientfixed {
-    private String ZonaLessio; ;
+    private String ZonaLessio;
 
-    public PacientTrauma(String Nom, int Edat, boolean Alergia, int tipusPacient, String ZonaLessio) {
-        super(Nom, Edat, Alergia, tipusPacient);
+    public PacientTrauma(String Nom, int Edat, boolean Alergia, String id, String ZonaLessio) {
+        super(Nom, Edat, Alergia, id, "Traumatologia");
         this.ZonaLessio = ZonaLessio;
-
         calcularGrauUrgencia();
     }
 

@@ -3,8 +3,8 @@ public class PacientGineco extends Pacientfixed {
     private boolean diabetis;
 
     //El constructor ja assigna el grau d'urgencia
-    public PacientGineco(String Nom, int Edat, boolean Alergia, int tipusPacient, boolean PrimerFill, boolean diabetis) {
-        super(Nom, Edat, Alergia, tipusPacient);
+    public PacientGineco(String Nom, int Edat, boolean Alergia, String id, boolean PrimerFill, boolean diabetis) {
+        super(Nom, Edat, Alergia, id, "Ginecologia");
         this.PrimerFill = PrimerFill;
         this.diabetis = diabetis;
 
@@ -15,10 +15,13 @@ public class PacientGineco extends Pacientfixed {
     @Override
     public void calcularGrauUrgencia() {
         float grau = (float) (super.getEdat() / 20.0);
+            if (PrimerFill) grau += 0.3;
+            if (diabetis) grau += 0.5;
 
-        if (PrimerFill) grau += 0.3;
-        if (diabetis) grau += 0.5;
-
+            if (grau > 5f){
+                grau = 5f;
+            }
+       
         super.setGrauUrgencia(grau);
     }
 

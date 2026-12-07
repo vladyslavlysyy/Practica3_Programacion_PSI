@@ -22,6 +22,15 @@ public class SalaDeEspera {
         else throw new SalaPlena(p);
     }
 
+    public int pacientsXespecialitat(String esp){
+        int num = 0;
+            for(int i = 0; i < nElem; i++){
+                if(pacients[i].getEsp().equalsIgnoreCase(esp)){
+                    num = num + 1;
+                }
+            }
+        return num;
+    }
 
     //toString
     public String toString(){
@@ -29,7 +38,11 @@ public class SalaDeEspera {
         if (nElem == 0) {
             res = "Hi han 0 pacients a la sala d'espera.";
         }else{
-            res = "";
+            for(int i = 0; i<nElem;i++){
+                res += "Pacient "+(i+1)+":\n";
+                res += pacients[i].toString() + "\n";
+            }
+            
         }
             return res;
         

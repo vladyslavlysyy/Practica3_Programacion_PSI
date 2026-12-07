@@ -1,25 +1,34 @@
-public abstract class Pacientfixed {
+public /*abstract*/ class Pacientfixed {
     private String Nom;
     private int Edat;
     private boolean Alergia;
-    private int tipusPacient;
+    private String id;
+    private String especialitat;
 
     private float grauUrgencia;
 
-    public Pacientfixed(String Nom, int Edat, boolean Alergia, int tipusPacient) {
+    public Pacientfixed(String Nom, int Edat, boolean Alergia, String id, String esp) {
         this.Nom = Nom;
         this.Edat = Edat;
         this.Alergia = Alergia;
-        this.tipusPacient = tipusPacient;
+        this.id = id;
+        this.especialitat = esp;
     }
 
     //grauUrgencia
     public void calcularGrauUrgencia() {
-        this.grauUrgencia = (float) this.Edat / 20;
+        if(Edat <= 100){
+            this.grauUrgencia = (float) this.Edat / 20;
+        }else{
+            grauUrgencia = 5f;
+        }
     }
 
     public void augmentarGrauUrgencia(float increment) {
         this.grauUrgencia += increment;
+        if(grauUrgencia > 5){
+            grauUrgencia = 5f;
+        }
     }
 
 
@@ -36,8 +45,11 @@ public abstract class Pacientfixed {
     public boolean getAlergia() {
         return Alergia;
     }
-    public int getTipusPacient() {
-        return tipusPacient;
+    public String id() {
+        return id;
+    }
+    public String getEsp(){
+        return especialitat;
     }
     
 
@@ -52,7 +64,7 @@ public abstract class Pacientfixed {
         System.out.println("Nom: " + Nom);
         System.out.println("Edat: " + Edat);
         System.out.println("Alergia: " + Alergia);
-        System.out.println("Tipus de pacient: " + tipusPacient);
+        System.out.println("Identificador: " + id);
         System.out.println("Grau d'urgència: " + grauUrgencia);
     }
 
@@ -63,6 +75,8 @@ public abstract class Pacientfixed {
     public void guardarPacientFitxer(){
         //Ni idea
     }
+
+    
 
 
 }

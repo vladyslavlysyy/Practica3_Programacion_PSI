@@ -3,8 +3,8 @@
 public class PacientCardio extends Pacientfixed {
     private int MinutsdesdeInici;
 
-    public PacientCardio(String Nom, int Edat, boolean Alergia, int tipusPacient, int MinutsdesdeInici) {
-        super(Nom, Edat, Alergia, tipusPacient);
+    public PacientCardio(String Nom, int Edat, boolean Alergia, String id, int MinutsdesdeInici) {
+        super(Nom, Edat, Alergia, id, "Cardiologia");
         this.MinutsdesdeInici = MinutsdesdeInici;
 
         calcularGrauUrgencia();
@@ -15,7 +15,10 @@ public class PacientCardio extends Pacientfixed {
         float grau = (float) super.getEdat() / 20;
 
         int intervals = this.MinutsdesdeInici / 5;
-        grau += intervals * 0.1;
+        grau += intervals * 0.1f;
+        if (grau > 5.0f){
+           grau = 5.0f; 
+        }
         super.setGrauUrgencia(grau);
     }
 
