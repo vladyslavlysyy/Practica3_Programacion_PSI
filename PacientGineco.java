@@ -1,12 +1,16 @@
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+
 public class PacientGineco extends Pacientfixed {
     private boolean PrimerFill;
     private boolean diabetis;
 
     //El constructor ja assigna el grau d'urgencia
-    public PacientGineco(String Nom, int Edat, boolean Alergia, int tipusPacient, boolean PrimerFill, boolean diabetis) {
-        super(Nom, Edat, Alergia, tipusPacient);
+    public PacientGineco(String Nom, int Edat, boolean Alergia, boolean PrimerFill, boolean diabetis) {
+        super(Nom, Edat, Alergia);
         this.PrimerFill = PrimerFill;
         this.diabetis = diabetis;
+        super.setTipusPacient(3);
 
         calcularGrauUrgencia();
     }
@@ -19,6 +23,11 @@ public class PacientGineco extends Pacientfixed {
         if (PrimerFill) grau += 0.3;
         if (diabetis) grau += 0.5;
 
+        if (grau > 5) {
+            grau = 5;
+        } else if (grau < 0) {
+            grau = 0;
+        }
         super.setGrauUrgencia(grau);
     }
 
@@ -36,5 +45,18 @@ public class PacientGineco extends Pacientfixed {
         super.MostrarInfo();
         System.out.println("Primer fill: " + PrimerFill);
         System.out.println("Diabetis: " + diabetis);
+    }
+
+    @Override 
+    public void guardarPacientFitxer(){
+        super.guardarPacientFitxer();
+        try {
+            BufferedWriter escriptura = new BufferedWriter(new FileWriter("Pacients.txt", true));
+            escriptura.write("Primer fill: " + PrimerFill);
+            escriptura.write("Diabetis: " + diabetis);
+            escriptura.close();
+        } catch (Exception e) {
+            System.out.println("Error al guardar el pacient al fitxer.");
+        }
     }
 }

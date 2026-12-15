@@ -1,3 +1,6 @@
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+
 public abstract class Pacientfixed {
     private String Nom;
     private int Edat;
@@ -6,11 +9,11 @@ public abstract class Pacientfixed {
 
     private float grauUrgencia;
 
-    public Pacientfixed(String Nom, int Edat, boolean Alergia, int tipusPacient) {
+    public Pacientfixed(String Nom, int Edat, boolean Alergia) {
         this.Nom = Nom;
         this.Edat = Edat;
         this.Alergia = Alergia;
-        this.tipusPacient = tipusPacient;
+       
     }
 
     //grauUrgencia
@@ -43,7 +46,19 @@ public abstract class Pacientfixed {
 
     // Setters
     public void setGrauUrgencia(float grauUrgencia) {
+        if (grauUrgencia < 0) {
+            this.grauUrgencia = 0;
+        } else if (grauUrgencia > 5) {
+            this.grauUrgencia = 5;
+        } else {
+            this.grauUrgencia = grauUrgencia;
+        }
+        
         this.grauUrgencia = grauUrgencia;
+    }
+
+    public void setTipusPacient(int tipusPacient) {
+        this.tipusPacient = tipusPacient;
     }
 
 
@@ -60,9 +75,38 @@ public abstract class Pacientfixed {
         toStringPacient(); //Printea la info general
     }
 
-    public void guardarPacientFitxer(){
-        //Ni idea
+    public int NumDades() {
+        return 5; //Nom, Edat, Alergia, TipusPacient, GrauUrgencia
     }
+
+    public void guardarPacientFitxer(){
+        int numdades = NumDades();
+
+        try (BufferedWriter escriptura = new BufferedWriter(new FileWriter("Pacients.txt"))) {
+            for (int i = 0; i < numdades; i++) {
+                switch (i) {
+                    case 0:
+                        escriptura.write("Nom: " + Nom);
+                        
+                    case 1:
+                        escriptura.write("Edat: " + Integer.toString(Edat));
+                        
+                    case 2:
+                        escriptura.write("Alergia: " + Boolean.toString(Alergia));
+                        
+                    case 3:
+                        escriptura.write("Tipus de pacient: " + Integer.toString(tipusPacient));
+                    
+                    case 4:
+                        escriptura.write("Grau d'urgència: " + Float.toString(grauUrgencia));
+                        
+                }
+            }
+        } catch (java.io.IOException e) {
+            System.out.println("Error al guardar el pacient al fitxer.");
+        }
+    }
+    
 
 
 }
