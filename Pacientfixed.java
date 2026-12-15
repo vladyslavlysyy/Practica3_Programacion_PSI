@@ -1,28 +1,37 @@
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-
-public abstract class Pacientfixed {
+import java.io.Serializable;
+public abstract class Pacientfixed implements Serializable{
     private String Nom;
     private int Edat;
     private boolean Alergia;
-    private int tipusPacient;
-
+    private String id;
+    private String especialitat;
     private float grauUrgencia;
 
-    public Pacientfixed(String Nom, int Edat, boolean Alergia) {
+    static final long serialVersionUID = 1;
+    
+
+    public Pacientfixed(String Nom, int Edat, boolean Alergia, String id, String esp) {
         this.Nom = Nom;
         this.Edat = Edat;
         this.Alergia = Alergia;
-       
+        this.id = id;
+        this.especialitat = esp;
     }
 
     //grauUrgencia
     public void calcularGrauUrgencia() {
-        this.grauUrgencia = (float) this.Edat / 20;
+        if(Edat <= 100){
+            this.grauUrgencia = (float) this.Edat / 20;
+        }else{
+            grauUrgencia = 5f;
+        }
     }
 
     public void augmentarGrauUrgencia(float increment) {
         this.grauUrgencia += increment;
+        if(grauUrgencia > 5){
+            grauUrgencia = 5f;
+        }
     }
 
 
@@ -39,26 +48,30 @@ public abstract class Pacientfixed {
     public boolean getAlergia() {
         return Alergia;
     }
-    public int getTipusPacient() {
-        return tipusPacient;
+    public String getId() {
+        return id;
+    }
+    public String getEsp(){
+        return especialitat;
+    }
+
+    public boolean teDiabetis() { 
+        return false; 
+    }
+
+    public int getMinutsdesdeInici(){
+        return 0;
+    }
+
+    
+    public String exId(){
+        return this.id;
     }
     
 
     // Setters
     public void setGrauUrgencia(float grauUrgencia) {
-        if (grauUrgencia < 0) {
-            this.grauUrgencia = 0;
-        } else if (grauUrgencia > 5) {
-            this.grauUrgencia = 5;
-        } else {
-            this.grauUrgencia = grauUrgencia;
-        }
-        
         this.grauUrgencia = grauUrgencia;
-    }
-
-    public void setTipusPacient(int tipusPacient) {
-        this.tipusPacient = tipusPacient;
     }
 
 
@@ -67,7 +80,7 @@ public abstract class Pacientfixed {
         System.out.println("Nom: " + Nom);
         System.out.println("Edat: " + Edat);
         System.out.println("Alergia: " + Alergia);
-        System.out.println("Tipus de pacient: " + tipusPacient);
+        System.out.println("Identificador: " + id);
         System.out.println("Grau d'urgència: " + grauUrgencia);
     }
 
@@ -75,37 +88,10 @@ public abstract class Pacientfixed {
         toStringPacient(); //Printea la info general
     }
 
-    public int NumDades() {
-        return 5; //Nom, Edat, Alergia, TipusPacient, GrauUrgencia
-    }
-
     public void guardarPacientFitxer(){
-        int numdades = NumDades();
-
-        try (BufferedWriter escriptura = new BufferedWriter(new FileWriter("Pacients.txt"))) {
-            for (int i = 0; i < numdades; i++) {
-                switch (i) {
-                    case 0:
-                        escriptura.write("Nom: " + Nom);
-                        
-                    case 1:
-                        escriptura.write("Edat: " + Integer.toString(Edat));
-                        
-                    case 2:
-                        escriptura.write("Alergia: " + Boolean.toString(Alergia));
-                        
-                    case 3:
-                        escriptura.write("Tipus de pacient: " + Integer.toString(tipusPacient));
-                    
-                    case 4:
-                        escriptura.write("Grau d'urgència: " + Float.toString(grauUrgencia));
-                        
-                }
-            }
-        } catch (java.io.IOException e) {
-            System.out.println("Error al guardar el pacient al fitxer.");
-        }
+        //Ni idea
     }
+
     
 
 
