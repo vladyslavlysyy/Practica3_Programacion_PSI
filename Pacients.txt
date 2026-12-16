@@ -1,0 +1,33 @@
+Codi: P101
+Nom: Pere
+Edat: 66
+Al·lèrgia: true
+Tipus de pacient: 2
+Grau d'urgència: 3.3
+Zona de la lesió: braç
+
+Codi: P102
+Nom: Laia
+Edat: 30
+Al·lèrgia: false
+Tipus de pacient: 3
+Grau d'urgència: 2.3
+Primer fill: true
+Diabetis gestacional: true
+
+Codi: P103
+Nom: Joan
+Edat: 50
+Al·lèrgia: false
+Tipus de pacient: 1
+Grau d'urgència: 2.9
+Minuts des de l'inici: 22
+
+Codi: P104
+Nom: Marta
+Edat: 17
+Al·lèrgia: false
+Tipus de pacient: 4
+Grau d'urgència: 0.85
+Informació addicional: dolor abdominal
+

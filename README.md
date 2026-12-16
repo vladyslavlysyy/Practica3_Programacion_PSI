@@ -9,3 +9,18 @@ Ara per a acabar he afegit tots els metodes de la informacio del pacient (mostra
 
 I diria que ja estaria mes o menys, faltaria lo de tractar excepcions i errors apart dels fitxer pero mes endavant. 
 De la forma que jo ho veig la majoria del codi tindria que estar en la classe de la sala de urgencies (la del main) amb totes les funcions que hi demana, el qual es molt mes del que hi he fet jo, hi parlare en Marc per a ajudar-li a completar-ho que sino em dona pena pobret. 😭
+
+## Proves bàsiques
+
+`ProvesBasicas.java` comprova els quatre tipus de pacient, els càlculs d'urgència,
+els increments i el desament de les dades de cada especialitat. Les proves generen
+el fitxer `Pacients.txt` (i el tornen a generar en cada execució). Per executar-les
+des del directori del projecte:
+
+```text
+javac Pacientfixed.java PacientTrauma.java PacientGineco.java PacientCardio.java PacientAltres.java SalaPlena.java SalaDeEspera.java ProvesBasicas.java
+java ProvesBasicas
+```
+
+`PacientsProva.txt` conté exemples d'entrada en format delimitat per punt i coma.
+La càrrega d'aquest fitxer des del menú encara no està implementada.

@@ -1,13 +1,27 @@
 import java.io.BufferedWriter;
 import java.io.FileWriter;
+import java.io.IOException;
 
+/**
+ * Pacient de ginecologia amb les dades pròpies d'un part.
+ */
 public class PacientGineco extends Pacientfixed {
     private boolean PrimerFill;
     private boolean diabetis;
 
     //El constructor ja assigna el grau d'urgencia
-    public PacientGineco(String Nom, int Edat, boolean Alergia, boolean PrimerFill, boolean diabetis) {
-        super(Nom, Edat, Alergia);
+    /**
+     * Inicialitza les dades de ginecologia i calcula el grau d'urgència.
+     *
+     * @param Nom nom de la pacient
+     * @param Edat edat de la pacient
+     * @param Alergia indica si té al·lèrgia a algun medicament
+     * @param CodiPacient codi identificador de la pacient
+     * @param PrimerFill indica si és el primer fill
+     * @param diabetis indica si té diabetis gestacional
+     */
+    public PacientGineco(String Nom, int Edat, boolean Alergia, String CodiPacient, boolean PrimerFill, boolean diabetis) {
+        super(Nom, Edat, Alergia, CodiPacient);
         this.PrimerFill = PrimerFill;
         this.diabetis = diabetis;
         super.setTipusPacient(3);
@@ -16,6 +30,9 @@ public class PacientGineco extends Pacientfixed {
     }
 
     //Calcula el grau de urgencia per a pacients de ginecologia
+    /**
+     * Calcula l'urgència segons l'edat i les condicions específiques de ginecologia.
+     */
     @Override
     public void calcularGrauUrgencia() {
         float grau = (float) (super.getEdat() / 20.0);
@@ -32,14 +49,28 @@ public class PacientGineco extends Pacientfixed {
     }
 
     // Getters
+    /**
+     * Indica si aquest és el primer fill.
+     *
+     * @return true si és el primer fill; false altrament
+     */
     public boolean getPrimerFill() {
         return PrimerFill;
     }
+
+    /**
+     * Indica si la pacient té diabetis gestacional.
+     *
+     * @return true si té diabetis gestacional; false altrament
+     */
     public boolean getDiabetis() {
         return diabetis;
     }
 
     //infoPacient
+    /**
+     * Mostra les dades comunes i les dades específiques de ginecologia.
+     */
     @Override 
     public void MostrarInfo(){
         super.MostrarInfo();
@@ -47,16 +78,21 @@ public class PacientGineco extends Pacientfixed {
         System.out.println("Diabetis: " + diabetis);
     }
 
-    @Override 
+    /**
+     * Desa les dades comunes i les dades específiques de ginecologia a Pacients.txt.
+     */
+
+    @Override
     public void guardarPacientFitxer(){
         super.guardarPacientFitxer();
-        try {
-            BufferedWriter escriptura = new BufferedWriter(new FileWriter("Pacients.txt", true));
+        try (BufferedWriter escriptura = new BufferedWriter(new FileWriter("Pacients.txt", true))) {
             escriptura.write("Primer fill: " + PrimerFill);
-            escriptura.write("Diabetis: " + diabetis);
-            escriptura.close();
-        } catch (Exception e) {
-            System.out.println("Error al guardar el pacient al fitxer.");
+            escriptura.newLine();
+            escriptura.write("Diabetis gestacional: " + diabetis);
+            escriptura.newLine();
+            escriptura.newLine();
+        } catch (IOException e) {
+            System.out.println("Error al guardar el pacient: " + e.getMessage());
         }
     }
 }
