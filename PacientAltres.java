@@ -3,7 +3,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 /**
- * Pacient d'una especialitat que no té dades específiques pròpies.
+ * Pacient classificat a la categoria altres, amb informació addicional lliure.
  */
 public class PacientAltres extends Pacientfixed {
     private String Info;
