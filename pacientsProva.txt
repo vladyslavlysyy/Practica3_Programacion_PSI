@@ -1,0 +1,15 @@
+Marc;68;true;P01;Cardiologia;35
+Laia;24;false;P02;Traumatologia;Canell esquerre
+Jordi;31;false;P03;Ginecologia;true;false
+Marta;19;true;P04;Altres;Mareig lleu en consulta
+Pol;75;true;P05;Cardiologia;50
+Carla;42;false;P06;Traumatologia;Turmell dret
+Arnau;28;false;P07;Ginecologia;false;true
+Nuria;55;true;P08;Altres;Febre moderada sense focus clar
+Eric;22;false;P09;Cardiologia;5
+Sònia;36;true;P10;Ginecologia;true;true
+Oriol;61;false;P11;Traumatologia;Avantbraç
+Clàudia;47;false;P12;Altres;Cefalea tensional
+Aleix;80;true;P13;Cardiologia;65
+Anna;29;false;P14;Ginecologia;false;false
+Biel;17;false;P15;Traumatologia;Dit de la ma
