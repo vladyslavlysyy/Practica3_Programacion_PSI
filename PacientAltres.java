@@ -6,6 +6,8 @@ import java.io.IOException;
  * Pacient classificat a la categoria altres, amb informació addicional lliure.
  */
 public class PacientAltres extends Pacientfixed {
+    private static final long serialVersionUID = 1L;
+
     private String Info;
 
     /**
@@ -32,6 +34,16 @@ public class PacientAltres extends Pacientfixed {
      */
     public String InfoAltres() {
         return Info;
+    }
+
+    /**
+     * Retorna les dades comunes i la informació addicional.
+     *
+     * @return dades del pacient d'altres especialitats
+     */
+    @Override
+    public String toString() {
+        return super.toString() + "\nInformació addicional: " + Info;
     }
 
     //infoPacient

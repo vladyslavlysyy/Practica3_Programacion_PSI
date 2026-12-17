@@ -46,6 +46,9 @@ public class SalaDeEspera {
      * @throws SalaPlena Si la sala ja ha arribat al màxim de pacients
      */
     public void afegir(Pacientfixed p) throws SalaPlena{
+        if (p == null) {
+            throw new IllegalArgumentException("No es pot afegir un pacient null.");
+        }
         if(nElem < pacients.length){
             pacients[nElem] = p;
             nElem ++;
@@ -62,7 +65,7 @@ public class SalaDeEspera {
     public int pacientsXespecialitat(String esp){
         int num = 0;
             for(int i = 0; i < nElem; i++){
-                if(pacients[i].getEsp().equalsIgnoreCase(esp)){
+                if(esEspecialitat(pacients[i], esp)){
                     num = num + 1;
                 }
             }
@@ -71,12 +74,12 @@ public class SalaDeEspera {
 
     /**
      * Assigna un nou grau d'urgència al pacient amb l'identificador indicat.
-     * @param id Identificador del pacient
+     * @param codiPacient Identificador del pacient
      * @param nouGrau Nou grau d'urgència a assignar
      */
-    public void assignarGrauPacient(String id, float nouGrau){
+    public void assignarGrauPacient(String codiPacient, float nouGrau){
         for(int i = 0; i<nElem;i++){
-            if(pacients[i].getId().equalsIgnoreCase(id)){
+            if(pacients[i].getCodiPacient().equalsIgnoreCase(codiPacient)){
                 pacients[i].setGrauUrgencia(nouGrau);
             }
         }
@@ -92,7 +95,7 @@ public class SalaDeEspera {
         boolean trobat = false;
 
         for (int i = 0; i < nElem; i++) {
-            if (pacients[i] != null && pacients[i].getEsp().equalsIgnoreCase(especialitat)) {
+            if (pacients[i] != null && esEspecialitat(pacients[i], especialitat)) {
                 if (!trobat || pacients[i].getGrauUrgencia() > maxGrau) {
                     maxGrau = pacients[i].getGrauUrgencia();
                     trobat = true;
@@ -100,18 +103,34 @@ public class SalaDeEspera {
             }
         }
 
-        if (!trobat) {
-            System.out.println("L'especialitat no existeix o no hi ha pacients d'aquesta especialitat.");
-        }
-
         return maxGrau;
     }
 
-    /*public String idExisteix(){
-        boolean trobat = false;
-            if()
-        
-    }*/
+    /**
+     * Comprova l'especialitat comparant el codi numèric del pacient.
+     * @param pacient Pacient que es vol comprovar
+     * @param especialitat Nom de l'especialitat
+     * @return true si el pacient pertany a l'especialitat indicada
+     */
+    private boolean esEspecialitat(Pacientfixed pacient, String especialitat) {
+        if (especialitat == null) {
+            return false;
+        }
+
+        int tipus;
+        if (especialitat.equalsIgnoreCase("Cardiologia")) {
+            tipus = 1;
+        } else if (especialitat.equalsIgnoreCase("Traumatologia")) {
+            tipus = 2;
+        } else if (especialitat.equalsIgnoreCase("Ginecologia")) {
+            tipus = 3;
+        } else if (especialitat.equalsIgnoreCase("Altres")) {
+            tipus = 4;
+        } else {
+            return false;
+        }
+        return pacient.getTipusPacient() == tipus;
+    }
 
     /**
      * Compta el nombre total de pacients amb al·lèrgia a la sala.
@@ -120,12 +139,8 @@ public class SalaDeEspera {
     public int totalAlergics(){
         int cont = 0;
         for(int i = 0; i<nElem;i++){
-            if(pacients[i] != null){
-                if(pacients[i].getAlergia() == true){
-                    cont ++;
-                }
-            }else{
-                cont = 0;
+            if (pacients[i] != null && pacients[i].getAlergia()) {
+                cont++;
             }
         }
         return cont;
@@ -138,12 +153,9 @@ public class SalaDeEspera {
     public int donesDiabetes(){
         int cont = 0;
         for(int i = 0; i<nElem;i++){
-            if(pacients[i] != null){
-                if (pacients[i] != null && pacients[i].teDiabetis()) {
-                    cont++;
-                }
-            }else{
-                cont = 0;
+            if (pacients[i] instanceof PacientGineco
+                    && ((PacientGineco) pacients[i]).getDiabetis()) {
+                cont++;
             }
         }
         return cont;
@@ -157,23 +169,12 @@ public class SalaDeEspera {
     public int pacientsCardioXminuts(int minuts){
         int cont = 0;
         for(int i = 0; i<nElem;i++){
-            if(pacients[i] != null){
-                if(pacients[i].getEsp().equalsIgnoreCase("Cardiologia") && pacients[i].getMinutsdesdeInici() > minuts){
-                    cont ++;
-                }
-            }else{
-                cont = 0;
+            if (pacients[i] instanceof PacientCardio
+                    && ((PacientCardio) pacients[i]).getMinutsdesdeInici() > minuts) {
+                cont++;
             }
         }
         return cont;
-    }
-
-    /**
-     * Mètode auxiliar per obtenir l'identificador.
-     * @return Cadena buida per defecte
-     */
-    public String exId(){
-        return "";
     }
 
     /**
@@ -219,39 +220,57 @@ public class SalaDeEspera {
      * Guarda els pacients indicats en el fitxer serialitzat pacientSalaEspera.ser.
      * @param p Array de pacients a guardar
      * @param nElem Nombre d'elements vàlids a escriure
+     * @throws IOException Si no es poden escriure els objectes al fitxer
      */
-    public static void storeData (Pacientfixed[] p, int nElem) {
-        ObjectOutputStream outputFile;
-        try {
-            outputFile = new ObjectOutputStream(new FileOutputStream("pacientSalaEspera.ser"));
-            for (int i=0; i < nElem; i++) {
+    public static void storeData(Pacientfixed[] p, int nElem) throws IOException {
+        if (p == null || nElem < 0 || nElem > p.length) {
+            throw new IllegalArgumentException("La llista o el nombre de pacients no és vàlid.");
+        }
+        for (int i = 0; i < nElem; i++) {
+            if (p[i] == null) {
+                throw new IllegalArgumentException("La llista conté un pacient null.");
+            }
+        }
+
+        try (ObjectOutputStream outputFile =
+                     new ObjectOutputStream(new FileOutputStream("pacientSalaEspera.ser"))) {
+            outputFile.writeInt(nElem);
+            for (int i = 0; i < nElem; i++) {
                 outputFile.writeObject(p[i]);
             }
-            outputFile.close();
-        }catch (IOException e) {
-        System.out.println("Error en l'arxiu de sortida.");
         }
     }
 
     /**
      * Carrega pacients des del fitxer serialitzat pacientSalaEspera.ser dins l'array rebut.
      * @param list Array on es guardaran els pacients recuperats
-     * @param nElem Nombre d'elements a llegir
+     * @return Nombre de pacients recuperats
+     * @throws IOException Si no es pot llegir el fitxer o el seu contingut no és vàlid
+     * @throws ClassNotFoundException Si no es troba la classe d'un objecte serialitzat
      */
-    public static void readData (Pacientfixed[] list, int nElem) {
-        ObjectInputStream inputFile;
-        try {
-            inputFile = new ObjectInputStream(new FileInputStream("pacientSalaEspera.ser"));
-            for (int i=0; i< nElem; i++) {
-            list[i]=(Pacientfixed)inputFile.readObject();
+    public static int readData(Pacientfixed[] list) throws IOException, ClassNotFoundException {
+        if (list == null) {
+            throw new IllegalArgumentException("La llista on es carreguen els pacients no pot ser null.");
+        }
+
+        try (ObjectInputStream inputFile =
+                     new ObjectInputStream(new FileInputStream("pacientSalaEspera.ser"))) {
+            int nElem = inputFile.readInt();
+            if (nElem < 0 || nElem > list.length) {
+                throw new IOException("El nombre de pacients del fitxer no cap a la llista.");
             }
-            inputFile.close();
-        }catch (IOException e) {
-            System.out.println("Error en l'arxiu d'entrada.");
-        }catch (ClassNotFoundException e) {
-            System.out.println("Error, no es troba la classe Pacientfixed."+e);
-        }catch (ClassCastException e){
-            System.out.println("Error, el format de l'arxiu no és correcte per la definició actual de la classe Pacientfixed."+e);
+
+            for (int i = 0; i < nElem; i++) {
+                Object pacient = inputFile.readObject();
+                if (!(pacient instanceof Pacientfixed)) {
+                    throw new IOException("El fitxer conté un objecte que no és un pacient.");
+                }
+                list[i] = (Pacientfixed) pacient;
+            }
+            for (int i = nElem; i < list.length; i++) {
+                list[i] = null;
+            }
+            return nElem;
         }
     }
 
@@ -278,7 +297,13 @@ public class SalaDeEspera {
 
                 String nom = dades[0].trim();
                 int edat = Integer.parseInt(dades[1].trim());
-                boolean alergia = Boolean.parseBoolean(dades[2].trim());
+                String valorAlergia = dades[2].trim();
+                if (!valorAlergia.equalsIgnoreCase("true")
+                        && !valorAlergia.equalsIgnoreCase("false")) {
+                    System.out.println("Valor d'al·lèrgia no vàlid: " + linia);
+                    continue;
+                }
+                boolean alergia = Boolean.parseBoolean(valorAlergia);
                 String id = dades[3].trim();
                 String especialitat = dades[4].trim();
 
@@ -315,13 +340,8 @@ public class SalaDeEspera {
                         continue;
                 }
 
-                try {
-                    afegir(p);
-                    carregats++;
-                } catch (SalaPlena e) {
-                    System.out.println(e.getMessage());
-                    break;
-                }
+                afegir(p);
+                carregats++;
             }
 
             if (carregats > 0) {
@@ -340,18 +360,17 @@ public class SalaDeEspera {
      */
     @Override
     public String toString(){
-        String res = "";
+        StringBuilder res = new StringBuilder();
         if (nElem == 0) {
-            res = "Hi han 0 pacients a la sala d'espera.";
+            res.append("Hi ha 0 pacients a la sala d'espera.");
         }else{
             for(int i = 0; i<nElem;i++){
-                res += "Pacient "+(i+1)+":\n";
-                res += pacients[i].toString() + "\n";
+                res.append("Pacient ").append(i + 1).append(":\n");
+                res.append(pacients[i]).append("\n\n");
             }
             
         }
-            return res;
-        
+            return res.toString();
 
     }
 }

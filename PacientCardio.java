@@ -6,6 +6,8 @@ import java.io.IOException;
  * Pacient amb una urgència de cardiologia.
  */
 public class PacientCardio extends Pacientfixed {
+    private static final long serialVersionUID = 1L;
+
     private int MinutsdesdeInici;
 
     /**
@@ -61,6 +63,16 @@ public class PacientCardio extends Pacientfixed {
      */
     public int getMinutsdesdeInici() {
         return MinutsdesdeInici;
+    }
+
+    /**
+     * Retorna les dades comunes i els minuts des de l'inici dels símptomes.
+     *
+     * @return dades del pacient de cardiologia
+     */
+    @Override
+    public String toString() {
+        return super.toString() + "\nMinuts des de l'inici: " + MinutsdesdeInici;
     }
 
     //infoPacient

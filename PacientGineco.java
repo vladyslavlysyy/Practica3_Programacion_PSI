@@ -6,6 +6,8 @@ import java.io.IOException;
  * Pacient de ginecologia amb les dades pròpies d'un part.
  */
 public class PacientGineco extends Pacientfixed {
+    private static final long serialVersionUID = 1L;
+
     private boolean PrimerFill;
     private boolean diabetis;
 
@@ -65,6 +67,18 @@ public class PacientGineco extends Pacientfixed {
      */
     public boolean getDiabetis() {
         return diabetis;
+    }
+
+    /**
+     * Retorna les dades comunes i les dades específiques de ginecologia.
+     *
+     * @return dades del pacient de ginecologia
+     */
+    @Override
+    public String toString() {
+        return super.toString()
+                + "\nPrimer fill: " + PrimerFill
+                + "\nDiabetis gestacional: " + diabetis;
     }
 
     //infoPacient

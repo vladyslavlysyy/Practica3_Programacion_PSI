@@ -6,6 +6,8 @@ import java.io.IOException;
  * Pacient de traumatologia amb la zona del cos lesionada.
  */
 public class PacientTrauma extends Pacientfixed {
+    private static final long serialVersionUID = 1L;
+
     private String ZonaLessio; ;
 
     /**
@@ -33,6 +35,16 @@ public class PacientTrauma extends Pacientfixed {
      */
     public String getZonaLessio() {
         return ZonaLessio;
+    }
+
+    /**
+     * Retorna les dades comunes i la zona de la lesió.
+     *
+     * @return dades del pacient de traumatologia
+     */
+    @Override
+    public String toString() {
+        return super.toString() + "\nZona de la lesió: " + ZonaLessio;
     }
 
     //infoPacient

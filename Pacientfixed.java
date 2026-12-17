@@ -1,11 +1,14 @@
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Serializable;
 
 /**
  * Classe base que conté les dades i operacions comunes dels pacients.
  */
-public abstract class Pacientfixed {
+public abstract class Pacientfixed implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String Nom;
     private int Edat;
     private boolean Alergia;
@@ -101,6 +104,32 @@ public abstract class Pacientfixed {
     public int getTipusPacient() {
         return tipusPacient;
     }
+
+    /**
+     * Retorna el codi identificador del pacient.
+     *
+     * @return codi identificador del pacient
+     */
+    public String getCodiPacient() {
+        return CodiPacient;
+    }
+
+    /**
+     * Retorna una descripció textual del tipus de pacient segons el codi.
+     *
+     * @return descripció del tipus de pacient
+     */
+    public String getEsp(){
+        String aux;
+        aux = switch (tipusPacient) {
+            case 1 -> "Cardiologia";
+            case 2 -> "Traumatologia";
+            case 3 -> "Ginecologia";
+            case 4 -> "Altres";
+            default -> "Desconegut";
+        };
+        return aux;
+    }
     
 
     // Setters
@@ -131,21 +160,36 @@ public abstract class Pacientfixed {
 
     //infoPacient
     /**
-     * Mostra per pantalla les dades comunes del pacient.
+     * Retorna les dades comunes del pacient en format textual.
+     *
+     * @return cadena amb les dades comunes del pacient
      */
-    public void toStringPacient() {
-        System.out.println("Nom: " + Nom);
-        System.out.println("Edat: " + Edat);
-        System.out.println("Alergia: " + Alergia);
-        System.out.println("Tipus de pacient: " + tipusPacient);
-        System.out.println("Grau d'urgència: " + grauUrgencia);
+    public String toStringPacient() {
+        return "Nom: " + Nom + "; Codi: " + CodiPacient + "; Tipus: " + getEsp()
+                            + "; Edat: " + Edat + "; Al·lèrgia: " + Alergia 
+                            + "; Grau d'urgència: " + grauUrgencia;
     }
 
     /**
      * Mostra les dades comunes del pacient.
      */
     public void MostrarInfo() {
-        toStringPacient(); //Printea la info general
+        System.out.println(toStringPacient());
+    }
+
+    /**
+     * Retorna les dades comunes del pacient en format textual.
+     *
+     * @return dades comunes del pacient
+     */
+    @Override
+    public String toString() {
+        return "Codi: " + CodiPacient
+                + "\nNom: " + Nom
+                + "\nEdat: " + Edat
+                + "\nAl·lèrgia: " + Alergia
+                + "\nTipus de pacient: " + getEsp()
+                + "\nGrau d'urgència: " + grauUrgencia;
     }
 
     /**
@@ -154,7 +198,7 @@ public abstract class Pacientfixed {
      * @return nombre de dades comunes
      */
     public int NumDades() {
-        return 5; //Nom, Edat, Alergia, TipusPacient, GrauUrgencia
+        return 6; //Nom, Edat, Alergia, CodiPacient, TipusPacient, GrauUrgencia
     }
 
     /**

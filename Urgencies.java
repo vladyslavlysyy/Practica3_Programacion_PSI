@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -158,31 +159,33 @@ public class Urgencies {
                     sala.storeData(pacients, nPacients);
                     System.out.println("RECUPERANT ....\nCarregant dades del fitxer serialitzat");
                     Pacientfixed[] novaLlistaPacients = new Pacientfixed[30];
-                    sala.readData(novaLlistaPacients, nPacients);
-                    for (int i=0;i<nPacients;i++) {
+                    int nRecuperats = sala.readData(novaLlistaPacients);
+                    for (int i=0;i<nRecuperats;i++) {
                         System.out.println("Dades pacient carregat "+(i+1)+": "+ novaLlistaPacients[i]);
                     }
                 } catch (SalaBuida e) {
                     System.out.println(e.getMessage());
+                } catch (IOException | ClassNotFoundException e) {
+                    System.out.println("Error en guardar o carregar les dades serialitzades: " + e.getMessage());
                 }
 
                 } else if(opc == 6){
-                    try{
                     int abans = sala.getNElem();
-                    sala.carregarPacientsProva("pacientsProva.txt");
-                    int despres = sala.getNElem();
-
-                    for (int i = abans; i < despres; i++) {
-                        if (nPacients < pacients.length) {
-                            pacients[nPacients] = sala.getPacient(i);
-                            nPacients++;
-                        }else{
-                            throw new SalaPlena(sala.getPacient(i));
+                    try {
+                        sala.carregarPacientsProva("pacientsProva.txt");
+                    } catch (SalaPlena e) {
+                        System.out.println(e.getMessage());
+                    } finally {
+                        int despres = sala.getNElem();
+                        for (int i = abans; i < despres; i++) {
+                            if (nPacients < pacients.length) {
+                                pacients[nPacients] = sala.getPacient(i);
+                                nPacients++;
+                            } else {
+                                throw new IllegalStateException("La llista de pacients no està sincronitzada amb la sala.");
+                            }
                         }
                     }
-                } catch (SalaPlena e) {
-                    System.out.println(e.getMessage());
-                }
                 
             } else if(opc == 7){
                 try{
