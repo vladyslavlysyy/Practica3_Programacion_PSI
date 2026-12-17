@@ -1,55 +1,90 @@
 import java.io.BufferedWriter;
 import java.io.FileWriter;
+import java.io.IOException;
 
+/**
+ * Pacient amb una urgència de cardiologia.
+ */
 public class PacientCardio extends Pacientfixed {
     private int MinutsdesdeInici;
 
-    public PacientCardio(String Nom, int Edat, boolean Alergia, String id, int MinutsdesdeInici) {
-        super(Nom, Edat, Alergia, id, "Cardiologia");
+    /**
+     * Inicialitza el pacient de cardiologia i calcula la seva urgència.
+     *
+     * @param Nom nom del pacient
+     * @param Edat edat del pacient
+     * @param Alergia indica si té al·lèrgia a algun medicament
+     * @param CodiPacient codi identificador del pacient
+     * @param MinutsdesdeInici minuts des de l'inici dels símptomes
+     */
+    public PacientCardio(String Nom, int Edat, boolean Alergia, String CodiPacient, int MinutsdesdeInici) {
+        super(Nom, Edat, Alergia, CodiPacient);
         this.MinutsdesdeInici = MinutsdesdeInici;
+        super.setTipusPacient(1);
 
         calcularGrauUrgencia();
     }
 
+    /**
+     * Calcula l'urgència segons l'edat i afegeix 0,1 per cada 5 minuts de símptomes.
+     */
     @Override
     public void calcularGrauUrgencia() {
         float grau = (float) super.getEdat() / 20;
 
         int intervals = this.MinutsdesdeInici / 5;
-        grau += intervals * 0.1f;
-        if (grau > 5.0f){
-           grau = 5.0f; 
+        grau += intervals * 0.1;
+
+        if (grau > 5) {
+            grau = 5;
+        } else if (grau < 0) {
+            grau = 0;
         }
         super.setGrauUrgencia(grau);
     }
 
+    /**
+     * Indica si el pacient porta més minuts amb símptomes que els indicats.
+     *
+     * @param minuts llindar de minuts amb què es compara
+     * @return true si el temps del pacient supera el llindar; false altrament
+     */
     public boolean mesdeminuts(int minuts) {
         return this.MinutsdesdeInici > minuts;
     }
 
     //getters
-    @Override 
+    /**
+     * Retorna els minuts transcorreguts des de l'inici dels símptomes.
+     *
+     * @return minuts des de l'inici dels símptomes
+     */
     public int getMinutsdesdeInici() {
-        return this.MinutsdesdeInici;
+        return MinutsdesdeInici;
     }
-
-    @Override 
-    public void guardarPacientFitxer(){
-        super.guardarPacientFitxer();
-        try {
-            BufferedWriter escriptura = new BufferedWriter(new FileWriter("Pacients.txt", true));
-            escriptura.write("Minuts des de l'inici: " + MinutsdesdeInici);
-            escriptura.close();
-        } catch (Exception e) {
-            System.out.println("Error al guardar el pacient al fitxer.");
-        }
-    }
-
 
     //infoPacient
+    /**
+     * Mostra les dades comunes del pacient i els minuts dels símptomes.
+     */
     @Override
     public void MostrarInfo(){
         super.MostrarInfo();
         System.out.println("Minuts des de l'inici: " + MinutsdesdeInici);
+    }
+
+    /**
+     * Desa les dades comunes i els minuts dels símptomes a Pacients.txt.
+     */
+    @Override
+    public void guardarPacientFitxer(){
+        super.guardarPacientFitxer();
+        try (BufferedWriter escriptura = new BufferedWriter(new FileWriter("Pacients.txt", true))) {
+            escriptura.write("Minuts des de l'inici: " + MinutsdesdeInici);
+            escriptura.newLine();
+            escriptura.newLine();
+        } catch (IOException e) {
+            System.out.println("Error al guardar el pacient: " + e.getMessage());
+        }
     }
 }
