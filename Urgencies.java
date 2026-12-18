@@ -24,8 +24,7 @@ public class Urgencies {
             }
 
             if (opc == 1) {
-                Opcio1(teclat, sala, nPacients, pacients);
-
+                nPacients = Opcio1(teclat, sala, nPacients, pacients);
             } else if(opc == 2){
                 Opcio2(teclat, sala, nPacients);
 
@@ -33,14 +32,13 @@ public class Urgencies {
                 Opcio3(teclat, nPacients, pacients);
 
             } else if(opc == 4){
-                Opcio4(sala, nPacients, pacients);
+                nPacients = Opcio4(sala, nPacients, pacients);
 
             } else if(opc == 5){
                 Opcio5(sala, nPacients, pacients);
 
             } else if(opc == 6){
-                Opcio6(sala, nPacients, pacients);
-                
+                nPacients = Opcio6(sala, nPacients, pacients);                
             } else if(opc == 7){
                 Opcio7(nPacients, pacients);
                 
@@ -68,7 +66,7 @@ public class Urgencies {
         teclat.close();
     }
 
-    private static void Opcio1(Scanner teclat, SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
+    private static int Opcio1(Scanner teclat, SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
         try {
             System.out.println("Afegir nou pacient. Num: " + (sala.getNElem() + 1));
             System.out.println("Nom: ");
@@ -128,6 +126,7 @@ public class Urgencies {
         }catch(ArrayIndexOutOfBoundsException e){
             System.out.println("\nSense espai a la sala(desde Main)");
         }
+        return nPacients;
     }
 
     private static void Opcio2(Scanner teclat, SalaDeEspera sala, int nPacients) {
@@ -172,7 +171,7 @@ public class Urgencies {
         }
     }
 
-    private static void Opcio4(SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
+    private static int Opcio4(SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
         try {
             int pos = sala.posPacientMesUrgentSala();
             Pacientfixed ates = sala.treurePacientMesUrgent();
@@ -190,6 +189,7 @@ public class Urgencies {
             } catch (SalaBuida e) {
                 System.out.println(e.getMessage());
             }
+            return nPacients;
     }
 
     private static void Opcio5(SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
@@ -216,7 +216,7 @@ public class Urgencies {
         }
     }
 
-    private static void Opcio6(SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
+    private static int Opcio6(SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
         int abans = sala.getNElem();
         try {
             sala.carregarPacientsProva("pacientsProva.txt");
@@ -233,6 +233,7 @@ public class Urgencies {
                 }
             }
         }
+        return nPacients;
     }
 
     private static void Opcio12(Scanner teclat, SalaDeEspera sala, int nPacients) {
@@ -280,7 +281,7 @@ public class Urgencies {
             if (nPacients == 0) {
                 throw new SalaBuida();
             }
-            System.out.println("Quin és el grau d’urgència més alt d’una certa especialitat?");
+            System.out.println("Quin es el grau d’urgencia més alt d'una certa especialitat?");
             System.out.println("Especialitat:");
             String esp = teclat.next();
             System.out.println(sala.grauMaxEsp(esp));
@@ -297,7 +298,7 @@ public class Urgencies {
             System.out.println("Numero de pacients d'una certa especialitat.");
             System.out.println("Especialitat:");
             String especialitatPacient = teclat.nextLine();
-            System.out.println(sala.pacientsXespecialitat(especialitatPacient));
+            System.out.println("Hi han " +sala.pacientsXespecialitat(especialitatPacient) +" pacients de "+especialitatPacient);
         } catch (SalaBuida e) { 
             System.out.println(e.getMessage());
         } catch(InputMismatchException e){
