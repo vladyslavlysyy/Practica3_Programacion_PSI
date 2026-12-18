@@ -2,15 +2,21 @@ import java.io.IOException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+/**
+ * Aplicació de consola per gestionar els pacients de la sala d'urgències.
+ */
 public class Urgencies {
 
+    /**
+     * Inicia el programa, mostra el menú i executa l'opció seleccionada
+     * fins que l'usuari tria sortir.
+     *
+     * @param args arguments de la línia d'ordres, no utilitzats
+     */
     public static void main(String[] args){
         Scanner teclat = new Scanner(System.in);
         int opc;
         SalaDeEspera sala = new SalaDeEspera();
-        int nPacients = 0;
-        Pacientfixed[] pacients = new Pacientfixed[30];
-        
 
         do {
             Menu();
@@ -24,40 +30,40 @@ public class Urgencies {
             }
 
             if (opc == 1) {
-                Opcio1(teclat, sala, nPacients, pacients);
+                Opcio1(teclat, sala);
 
             } else if(opc == 2){
-                Opcio2(teclat, sala, nPacients);
+                Opcio2(teclat, sala);
 
             } else if(opc == 3){
-                Opcio3(teclat, nPacients, pacients);
+                Opcio3(teclat, sala);
 
             } else if(opc == 4){
-                Opcio4(sala, nPacients, pacients);
+                Opcio4(sala);
 
             } else if(opc == 5){
-                Opcio5(sala, nPacients, pacients);
+                Opcio5(teclat, sala);
 
             } else if(opc == 6){
-                Opcio6(sala, nPacients, pacients);
+                Opcio6(sala);
                 
             } else if(opc == 7){
-                Opcio7(nPacients, pacients);
+                Opcio7(sala);
                 
             } else if(opc == 8){
-                Opcio8(teclat, sala, nPacients);
+                Opcio8(teclat, sala);
             
             } else if(opc == 9){
-                Opcio9(teclat, sala, nPacients);
+                Opcio9(teclat, sala);
                 
             } else if(opc == 10){
-                Opcio10(sala, nPacients);
+                Opcio10(sala);
 
             } else if(opc == 11){
-                Opcio11(sala, nPacients);
+                Opcio11(sala);
 
             } else if(opc == 12){
-                Opcio12(teclat, sala, nPacients);
+                Opcio12(teclat, sala);
 
             } else if (opc != 13) {
                 System.out.println("Opcio incorrecta");
@@ -68,7 +74,13 @@ public class Urgencies {
         teclat.close();
     }
 
-    private static void Opcio1(Scanner teclat, SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
+    /**
+     * Demana les dades d'un pacient i l'afegeix a la sala amb la seva categoria.
+     *
+     * @param teclat lector d'entrada de l'usuari
+     * @param sala sala on s'afegeix el pacient
+     */
+    private static void Opcio1(Scanner teclat, SalaDeEspera sala) {
         try {
             System.out.println("Afegir nou pacient. Num: " + (sala.getNElem() + 1));
             System.out.println("Nom: ");
@@ -112,9 +124,7 @@ public class Urgencies {
                 nouPacient = new PacientAltres(nom, edat, alergiaMed, id, explicacio);
             }
 
-            pacients[nPacients] = nouPacient;
             sala.afegir(nouPacient);
-            nPacients = nPacients + 1;
             System.out.println("Pacient afegit correctament.");
            
             
@@ -125,14 +135,18 @@ public class Urgencies {
         }catch (InputMismatchException e){
             System.out.println("\nL'edat ha de ser un numero!");
             teclat.nextLine();
-        }catch(ArrayIndexOutOfBoundsException e){
-            System.out.println("\nSense espai a la sala(desde Main)");
         }
     }
 
-    private static void Opcio2(Scanner teclat, SalaDeEspera sala, int nPacients) {
+    /**
+     * Demana un grau d'urgència i l'assigna al pacient indicat pel seu identificador.
+     *
+     * @param teclat lector d'entrada de l'usuari
+     * @param sala sala on es troba el pacient
+     */
+    private static void Opcio2(Scanner teclat, SalaDeEspera sala) {
         try{
-            if (nPacients == 0) {
+            if (sala.getNElem() == 0) {
                 throw new SalaBuida();
             }
             System.out.println("Asignar grau d'urgencia:");
@@ -151,17 +165,20 @@ public class Urgencies {
         }
     }
 
-    private static void Opcio3(Scanner teclat, int nPacients, Pacientfixed[] pacients) {
+    /**
+     * Demana quants punts cal afegir al grau d'urgència de tots els pacients.
+     *
+     * @param teclat lector d'entrada de l'usuari
+     * @param sala sala amb els pacients que s'actualitzaran
+     */
+    private static void Opcio3(Scanner teclat, SalaDeEspera sala) {
         try{
             System.out.println("Punts a augmentar el grau d'urgencia: ");
             int increment = teclat.nextInt();
-            if(nPacients == 0){
+            if(sala.getNElem() == 0){
                     throw new SalaBuida();
             }else{
-                for(int i = 0; i<nPacients;i++){
-                    
-                    pacients[i].augmentarGrauUrgencia(increment);
-                }
+                sala.incrementarGrauUrgencia(increment);
                 System.out.println("S'ha augmentat "+ increment+" punt/s el graus d'urgencia.");
             }
         }catch(InputMismatchException e){
@@ -172,9 +189,13 @@ public class Urgencies {
         }
     }
 
-    private static void Opcio4(SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
+    /**
+     * Atén el pacient més urgent, el mostra i desa les seves dades en un fitxer.
+     *
+     * @param sala sala d'on s'extreu el pacient més urgent
+     */
+    private static void Opcio4(SalaDeEspera sala) {
         try {
-            int pos = sala.posPacientMesUrgentSala();
             Pacientfixed ates = sala.treurePacientMesUrgent();
 
             System.out.println("\n--- Pacient mes urgent ates ---");
@@ -182,62 +203,68 @@ public class Urgencies {
             ates.guardarPacientFitxer();
             System.out.println("Dades del pacient guardades a Pacients.txt");
 
-            for (int i = pos; i < nPacients - 1; i++) {
-                pacients[i] = pacients[i + 1];
-            }
-            pacients[nPacients - 1] = null;
-            nPacients--;
             } catch (SalaBuida e) {
                 System.out.println(e.getMessage());
             }
     }
 
-    private static void Opcio5(SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
-        try{
-            if (nPacients == 0) {
-                throw new SalaBuida();
+    /**
+     * Demana si es vol desar la sala en un fitxer serialitzat o carregar-la.
+     *
+     * @param teclat lector d'entrada de l'usuari
+     * @param sala sala que es desa o on es carreguen les dades
+     */
+    private static void Opcio5(Scanner teclat, SalaDeEspera sala) {
+        System.out.println("1. Guardar la sala al fitxer");
+        System.out.println("2. Carregar la sala des del fitxer");
+        System.out.print("Tria una opcio: ");
+
+        try {
+            int accio = teclat.nextInt();
+            teclat.nextLine();
+
+            if (accio == 1) {
+                sala.guardarDades();
+                System.out.println("S'han guardat " + sala.getNElem()
+                        + " pacients al fitxer serialitzat.");
+            } else if (accio == 2) {
+                sala.carregarDades();
+                System.out.println("S'han carregat " + sala.getNElem()
+                        + " pacients del fitxer serialitzat.");
+            } else {
+                System.out.println("Opcio incorrecta.");
             }
-            System.out.println("Guardant dades de la Sala actual al fitxer serialitzat.");
-            for (int i=0;i<nPacients;i++) {
-                System.out.println("Dades pacient "+(i+1)+": "+ pacients[i]);
-            }
-            System.out.println("GUARDANT ....");
-            sala.storeData(pacients, nPacients);
-            System.out.println("RECUPERANT ....\nCarregant dades del fitxer serialitzat");
-            Pacientfixed[] novaLlistaPacients = new Pacientfixed[30];
-            int nRecuperats = sala.readData(novaLlistaPacients);
-            for (int i=0;i<nRecuperats;i++) {
-                System.out.println("Dades pacient carregat "+(i+1)+": "+ novaLlistaPacients[i]);
-            }
-        } catch (SalaBuida e) {
-            System.out.println(e.getMessage());
+        } catch (InputMismatchException e) {
+            System.out.println("Has d'introduir 1 per guardar o 2 per carregar.");
+            teclat.nextLine();
         } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Error en guardar o carregar les dades serialitzades: " + e.getMessage());
+            System.out.println("Error en guardar o carregar les dades serialitzades: "
+                    + e.getMessage());
         }
     }
 
-    private static void Opcio6(SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
-        int abans = sala.getNElem();
+    /**
+     * Carrega a la sala els pacients del fitxer de dades de prova.
+     *
+     * @param sala sala on s'afegeixen els pacients llegits
+     */
+    private static void Opcio6(SalaDeEspera sala) {
         try {
             sala.carregarPacientsProva("pacientsProva.txt");
         } catch (SalaPlena e) {
             System.out.println(e.getMessage());
-        } finally {
-            int despres = sala.getNElem();
-            for (int i = abans; i < despres; i++) {
-                if (nPacients < pacients.length) {
-                    pacients[nPacients] = sala.getPacient(i);
-                    nPacients++;
-                } else {
-                    throw new IllegalStateException("La llista de pacients no està sincronitzada amb la sala.");
-                }
-            }
         }
     }
 
-    private static void Opcio12(Scanner teclat, SalaDeEspera sala, int nPacients) {
+    /**
+     * Demana un llindar de minuts i mostra quants pacients de cardiologia el superen.
+     *
+     * @param teclat lector d'entrada de l'usuari
+     * @param sala sala on es fa la consulta
+     */
+    private static void Opcio12(Scanner teclat, SalaDeEspera sala) {
         try{
-            if (nPacients == 0) {
+            if (sala.getNElem() == 0) {
                 throw new SalaBuida();
             }
             System.out.println("Minuts desde l'inici dels simptomes");
@@ -251,9 +278,14 @@ public class Urgencies {
         }
     }
 
-    private static void Opcio11(SalaDeEspera sala, int nPacients) {
+    /**
+     * Mostra quantes pacients tenen diabetis gestacional.
+     *
+     * @param sala sala on es fa la consulta
+     */
+    private static void Opcio11(SalaDeEspera sala) {
         try{
-            if (nPacients == 0) {
+            if (sala.getNElem() == 0) {
                 throw new SalaBuida();
             }
             System.out.println("Dones amb diabetis gestacional");
@@ -263,9 +295,14 @@ public class Urgencies {
         }
     }
 
-    private static void Opcio10(SalaDeEspera sala, int nPacients) {
+    /**
+     * Mostra quants pacients de la sala tenen al·lèrgies.
+     *
+     * @param sala sala on es fa la consulta
+     */
+    private static void Opcio10(SalaDeEspera sala) {
         try{
-            if (nPacients == 0) {
+            if (sala.getNElem() == 0) {
                 throw new SalaBuida();
             }
             System.out.println("Total pacients amb al·lergies");
@@ -275,9 +312,15 @@ public class Urgencies {
         }
     }
 
-    private static void Opcio9(Scanner teclat, SalaDeEspera sala, int nPacients) {
+    /**
+     * Demana una especialitat i mostra el grau d'urgència màxim dels seus pacients.
+     *
+     * @param teclat lector d'entrada de l'usuari
+     * @param sala sala on es fa la consulta
+     */
+    private static void Opcio9(Scanner teclat, SalaDeEspera sala) {
         try{
-            if (nPacients == 0) {
+            if (sala.getNElem() == 0) {
                 throw new SalaBuida();
             }
             System.out.println("Quin és el grau d’urgència més alt d’una certa especialitat?");
@@ -289,9 +332,15 @@ public class Urgencies {
         }
     }
 
-    private static void Opcio8(Scanner teclat, SalaDeEspera sala, int nPacients) {
+    /**
+     * Demana una especialitat i mostra quants pacients hi ha d'aquesta categoria.
+     *
+     * @param teclat lector d'entrada de l'usuari
+     * @param sala sala on es fa la consulta
+     */
+    private static void Opcio8(Scanner teclat, SalaDeEspera sala) {
         try{
-            if (nPacients == 0) {
+            if (sala.getNElem() == 0) {
                 throw new SalaBuida();
             }
             System.out.println("Numero de pacients d'una certa especialitat.");
@@ -306,19 +355,13 @@ public class Urgencies {
         }
     }
 
-    private static void Opcio7(int nPacients, Pacientfixed[] pacients) {
-        try{
-            if (nPacients == 0) {
-                    throw new SalaBuida();
-            } else {
-                for (int i = 0; i < nPacients; i++) {
-                    System.out.println("\nPacient " + (i + 1));
-                    pacients[i].MostrarInfo();
-                }
-            }
-        } catch (SalaBuida e) {
-            System.out.println(e.getMessage());
-        }
+    /**
+     * Mostra la representació textual de tots els pacients de la sala.
+     *
+     * @param sala sala que es mostrarà
+     */
+    private static void Opcio7(SalaDeEspera sala) {
+        System.out.println(sala);
     }
 
     /**
@@ -330,7 +373,7 @@ public class Urgencies {
         System.out.println("2. Assignar grau d'urgencia");
         System.out.println("3. Incrementar grau d'urgencia a tothom");
         System.out.println("4. Atendre pacient més urgent (treure (de la llista) i guardar a fitxer)");
-        System.out.println("5. Guardar/carregar dades de la sala (serialitzat)");
+        System.out.println("5. Guardar o carregar dades de la sala (serialitzat)");
         System.out.println("6. Carregar pacients de prova (fitxer)");
         System.out.println("7. Mostrar tots els pacients de la sala");
         System.out.println("8. Consulta: Pacients per especialitat");

@@ -19,6 +19,7 @@ public class ProvesBasicas {
         provarPacientsIEspecialitats();
         provarGrauUrgenciaLimitat();
         provarIncrementUrgencia();
+        provarIncrementSala();
         provarSalaBuida();
         provarAfegirISalaPlena();
         provarConsultesISignatura();
@@ -80,6 +81,20 @@ public class ProvesBasicas {
         pacient.augmentarGrauUrgencia(4.0f);
         comprovar(gairebeIgual(pacient.getGrauUrgencia(), 5.0f),
                 "L'increment queda limitat a 5");
+    }
+
+    private static void provarIncrementSala() throws SalaPlena {
+        SalaDeEspera sala = new SalaDeEspera();
+        PacientAltres pacient1 = new PacientAltres("Pau", 40, false, "I01", "prova");
+        PacientAltres pacient2 = new PacientAltres("Laia", 98, false, "I02", "prova");
+        sala.afegir(pacient1);
+        sala.afegir(pacient2);
+
+        sala.incrementarGrauUrgencia(0.5f);
+        comprovar(gairebeIgual(pacient1.getGrauUrgencia(), 2.5f),
+                "La sala incrementa l'urgència del primer pacient");
+        comprovar(gairebeIgual(pacient2.getGrauUrgencia(), 5.0f),
+                "La sala limita a 5 l'increment de cada pacient");
     }
 
     private static void provarSalaBuida() {
@@ -192,22 +207,24 @@ public class ProvesBasicas {
                 "La representació inclou les dades específiques del pacient");
     }
 
-    private static void provarSerialitzacio() throws IOException, ClassNotFoundException {
-        Pacientfixed[] pacients = new Pacientfixed[30];
-        pacients[0] = new PacientCardio("Marc", 21, false, "S01", 5);
-        pacients[1] = new PacientTrauma("Sebas", 65, true, "S02", "peu");
-        SalaDeEspera.storeData(pacients, 2);
+    private static void provarSerialitzacio() throws IOException, ClassNotFoundException, SalaPlena {
+        SalaDeEspera salaOriginal = new SalaDeEspera();
+        salaOriginal.afegir(new PacientCardio("Marc", 21, false, "S01", 5));
+        salaOriginal.afegir(new PacientTrauma("Sebas", 65, true, "S02", "peu"));
+        salaOriginal.guardarDades();
 
-        Pacientfixed[] recuperats = new Pacientfixed[30];
-        int nombreRecuperats = SalaDeEspera.readData(recuperats);
-        comprovar(nombreRecuperats == 2, "La serialització conserva el nombre de pacients");
-        comprovar(recuperats[0] instanceof PacientCardio
-                        && recuperats[0].getCodiPacient().equals("S01")
-                        && ((PacientCardio) recuperats[0]).getMinutsdesdeInici() == 5,
+        SalaDeEspera salaCarregada = new SalaDeEspera();
+        salaCarregada.afegir(new PacientAltres("Antic", 40, false, "OLD", "no ha de quedar"));
+        salaCarregada.carregarDades();
+        comprovar(salaCarregada.getNElem() == 2,
+                "La serialització carrega el nombre correcte de pacients a la sala");
+        comprovar(salaCarregada.getPacient(0) instanceof PacientCardio
+                        && salaCarregada.getPacient(0).getCodiPacient().equals("S01")
+                        && ((PacientCardio) salaCarregada.getPacient(0)).getMinutsdesdeInici() == 5,
                 "Es recuperen el tipus i les dades específiques de cardiologia");
-        comprovar(recuperats[1] instanceof PacientTrauma
-                        && recuperats[1].getCodiPacient().equals("S02")
-                        && ((PacientTrauma) recuperats[1]).getZonaLessio().equals("peu"),
+        comprovar(salaCarregada.getPacient(1) instanceof PacientTrauma
+                        && salaCarregada.getPacient(1).getCodiPacient().equals("S02")
+                        && ((PacientTrauma) salaCarregada.getPacient(1)).getZonaLessio().equals("peu"),
                 "Es recuperen el tipus i les dades específiques de traumatologia");
     }
 

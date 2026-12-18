@@ -7,6 +7,9 @@ import java.io.ObjectOutputStream;
 import java.util.Scanner;
 
 
+/**
+ * Gestiona els pacients de la sala d'espera, les seves consultes i les dades desades.
+ */
 public class SalaDeEspera {
     private Pacientfixed[] pacients;
     private int nElem;
@@ -26,6 +29,17 @@ public class SalaDeEspera {
      */
     public int getNElem(){
         return nElem;
+    }
+
+    /**
+     * Incrementa el grau d'urgència de tots els pacients de la sala.
+     *
+     * @param increment quantitat que s'afegeix al grau d'urgència
+     */
+    public void incrementarGrauUrgencia(float increment) {
+        for (int i = 0; i < nElem; i++) {
+            pacients[i].augmentarGrauUrgencia(increment);
+        }
     }
 
      /**
@@ -280,6 +294,25 @@ public class SalaDeEspera {
     }
 
     /**
+     * Desa l'estat actual de la sala al fitxer serialitzat.
+     *
+     * @throws IOException si no es poden desar les dades
+     */
+    public void guardarDades() throws IOException {
+        storeData(pacients, nElem);
+    }
+
+    /**
+     * Carrega el fitxer serialitzat dins la sala i actualitza el nombre de pacients.
+     *
+     * @throws IOException si no es pot llegir el fitxer o les dades no són vàlides
+     * @throws ClassNotFoundException si no es troba la classe d'un pacient serialitzat
+     */
+    public void carregarDades() throws IOException, ClassNotFoundException {
+        nElem = readData(pacients);
+    }
+
+    /**
      * Carrega pacients des d'un fitxer de text delimitat per punt i coma i els afegeix a la sala.
      * @param nomArxiu Nom o ruta del fitxer de text de prova
      * @throws SalaPlena Si s'intenta superar la capacitat màxima de la sala
@@ -379,6 +412,11 @@ public class SalaDeEspera {
 
     }
 
+    /**
+     * Desa els pacients actuals de la sala al fitxer serialitzat.
+     *
+     * @throws IOException si no es poden escriure les dades al fitxer
+     */
     public void guardarPacients() throws IOException {
         storeData(pacients, nElem);
     }
