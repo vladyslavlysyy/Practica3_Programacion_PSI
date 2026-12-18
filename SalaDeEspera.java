@@ -271,7 +271,12 @@ public class SalaDeEspera {
                 list[i] = null;
             }
             return nElem;
-        } //Cal ficar el catch de ClassNotFoundException al main
+        }
+        catch (IOException e) {
+            throw new IOException("Error en llegir el fitxer pacientSalaEspera.ser: " + e.getMessage(), e);
+        } catch (ClassNotFoundException e) {
+            throw new ClassNotFoundException("No s'ha trobat la classe d'un objecte serialitzat: " + e.getMessage(), e);
+        }
     }
 
     /**
@@ -372,5 +377,9 @@ public class SalaDeEspera {
         }
             return res.toString();
 
+    }
+
+    public void guardarPacients() throws IOException {
+        storeData(pacients, nElem);
     }
 }
