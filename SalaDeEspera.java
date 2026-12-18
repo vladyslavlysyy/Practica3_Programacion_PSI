@@ -271,7 +271,7 @@ public class SalaDeEspera {
                 list[i] = null;
             }
             return nElem;
-        }
+        } //Cal ficar el catch de ClassNotFoundException al main
     }
 
     /**

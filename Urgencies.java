@@ -13,7 +13,7 @@ public class Urgencies {
         
 
         do {
-            Menu();
+            Menu(); //Podriem ficar ho en funcions, Refactor
             try {
                 opc = teclat.nextInt();
                 teclat.nextLine();

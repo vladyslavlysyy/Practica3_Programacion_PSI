@@ -204,7 +204,7 @@ public abstract class Pacientfixed implements Serializable {
     /**
      * Desa les dades comunes del pacient, cadascuna en una línia de Pacients.txt.
      */
-    public void guardarPacientFitxer() {
+    public void guardarPacientFitxer() { //Cal arreglar
         try (BufferedWriter escriptura = new BufferedWriter(new FileWriter("Pacients.txt", true))) {
             escriptura.write("Codi: " + CodiPacient);
             escriptura.newLine();
