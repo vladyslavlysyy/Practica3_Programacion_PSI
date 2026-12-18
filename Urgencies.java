@@ -30,12 +30,7 @@ public class Urgencies {
             }
 
             if (opc == 1) {
-<<<<<<< HEAD
                 Opcio1(teclat, sala);
-
-=======
-                nPacients = Opcio1(teclat, sala, nPacients, pacients);
->>>>>>> 1089b3412bc0e5f65c8ceb5b0c76fd85947c717e
             } else if(opc == 2){
                 Opcio2(teclat, sala);
 
@@ -43,22 +38,14 @@ public class Urgencies {
                 Opcio3(teclat, sala);
 
             } else if(opc == 4){
-<<<<<<< HEAD
                 Opcio4(sala);
-=======
-                nPacients = Opcio4(sala, nPacients, pacients);
->>>>>>> 1089b3412bc0e5f65c8ceb5b0c76fd85947c717e
 
             } else if(opc == 5){
                 Opcio5(teclat, sala);
 
             } else if(opc == 6){
-<<<<<<< HEAD
                 Opcio6(sala);
                 
-=======
-                nPacients = Opcio6(sala, nPacients, pacients);                
->>>>>>> 1089b3412bc0e5f65c8ceb5b0c76fd85947c717e
             } else if(opc == 7){
                 Opcio7(sala);
                 
@@ -86,7 +73,6 @@ public class Urgencies {
         teclat.close();
     }
 
-<<<<<<< HEAD
     /**
      * Demana les dades d'un pacient i l'afegeix a la sala amb la seva categoria.
      *
@@ -94,9 +80,6 @@ public class Urgencies {
      * @param sala sala on s'afegeix el pacient
      */
     private static void Opcio1(Scanner teclat, SalaDeEspera sala) {
-=======
-    private static int Opcio1(Scanner teclat, SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
->>>>>>> 1089b3412bc0e5f65c8ceb5b0c76fd85947c717e
         try {
             System.out.println("Afegir nou pacient. Num: " + (sala.getNElem() + 1));
             System.out.println("Nom: ");
@@ -152,7 +135,6 @@ public class Urgencies {
             System.out.println("\nL'edat ha de ser un numero!");
             teclat.nextLine();
         }
-        return nPacients;
     }
 
     /**
@@ -206,16 +188,12 @@ public class Urgencies {
         }
     }
 
-<<<<<<< HEAD
     /**
      * Atén el pacient més urgent, el mostra i desa les seves dades en un fitxer.
      *
      * @param sala sala d'on s'extreu el pacient més urgent
      */
     private static void Opcio4(SalaDeEspera sala) {
-=======
-    private static int Opcio4(SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
->>>>>>> 1089b3412bc0e5f65c8ceb5b0c76fd85947c717e
         try {
             Pacientfixed ates = sala.treurePacientMesUrgent();
 
@@ -227,7 +205,6 @@ public class Urgencies {
             } catch (SalaBuida e) {
                 System.out.println(e.getMessage());
             }
-            return nPacients;
     }
 
     /**
@@ -265,23 +242,17 @@ public class Urgencies {
         }
     }
 
-<<<<<<< HEAD
     /**
      * Carrega a la sala els pacients del fitxer de dades de prova.
      *
      * @param sala sala on s'afegeixen els pacients llegits
      */
     private static void Opcio6(SalaDeEspera sala) {
-=======
-    private static int Opcio6(SalaDeEspera sala, int nPacients, Pacientfixed[] pacients) {
-        int abans = sala.getNElem();
->>>>>>> 1089b3412bc0e5f65c8ceb5b0c76fd85947c717e
         try {
             sala.carregarPacientsProva("pacientsProva.txt");
         } catch (SalaPlena e) {
             System.out.println(e.getMessage());
         }
-        return nPacients;
     }
 
     /**
